@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои любимые игры</title>
+    <link rel="stylesheet" href="css/styles.css"> 
+</head>
+<body>
+    <!-- ПОДКЛЮЧАЕМ FIREBASE -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+        import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+        import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBG33OlsJozb-4MI3ZQ2dSvGJCPOvj9MtM",
+            authDomain: "site6767.firebaseapp.com",
+            projectId: "site6767",
+            storageBucket: "site6767.firebasestorage.app",
+            messagingSenderId: "691537001043",
+            appId: "1:691537001043:web:c32aa5e67d3bd1ee14a4a6",
+            measurementId: "G-RXJTH57BS2"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        window.db = db;
+        window.auth = auth;
+        window.firebaseReady = true;
+    </script>
+
+    <!-- БУРГЕР-МЕНЮ (ЛАБА 12) -->
+    <input type="checkbox" id="burger-toggle" class="burger-toggle">
+    <label for="burger-toggle" class="burger-label">☰ Меню</label>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="main-nav">
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="Игры.html">Игры</a></li>
+            <li><a href="Контакты.html">Контакты</a></li>
+            <li><a href="admin.html" style="color: #ffd700;">Админка</a></li>
+        </ul>
+    </nav>
+    
+    <div class="main-content">
+        <h1>Добро пожаловать на мой сайт!</h1>
+
+        <!-- БЛОК АУТЕНТИФИКАЦИИ -->
+        <section class="auth-section">
+            <div id="auth-forms" class="auth-forms">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Вход</button>
+                    <button class="auth-tab" data-tab="register">Регистрация</button>
+                </div>
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" placeholder="example@mail.ru" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Пароль:</label>
+                        <input type="password" id="login-password" placeholder="••••••" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Войти</button>
+                </form>
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-name">Имя:</label>
+                        <input type="text" id="register-name" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email:</label>
+                        <input type="email" id="register-email" placeholder="example@mail.ru" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Пароль (мин. 6 символов):</label>
+                        <input type="password" id="register-password" placeholder="••••••" minlength="6" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Зарегистрироваться</button>
+                </form>
+            </div>
+            <div id="user-info" class="user-info" style="display: none;">
+                <p>Привет, <strong id="user-name">Пользователь</strong>!</p>
+                <p class="user-email" id="user-email"></p>
+                <button id="logout-btn" class="logout-btn">Выйти</button>
+            </div>
+        </section>
+
+        <p><img src="https://sys3.ru/synergyuniversity-ru/mediacenter/symbolism/ru_3.png" alt="Логотип" width="350"></p>
+        <p>Моя аватарка:</p>
+        <p><img src="avatar.jpg" alt="Моя аватарка" width="200"></p>
+        
+        <a href="site2.html">Перейти на вторую страницу</a> | 
+        <a href="https://synergy.ru" target="_blank">Сайт университета</a>
+
+        <p>Сколько курсов в этом университете:</p>
+        <ol class="simple-list">
+            <li>1 курс</li><li>2 курс</li><li>3 курс</li><li>4 курс</li>
+        </ol>
+        <p>Мои любимые игры:</p>
+        <ul class="simple-list">
+            <li>Counter-Strike 2</li><li>Hunt Showdown 1896</li><li>Forza Horizon 5</li>
+        </ul>
+
+        <!-- ФОРМА ДОБАВЛЕНИЯ ИГРЫ -->
+        <div id="add-game-wrapper" style="display: none;">
+            <section class="add-game-section">
+                <h2>Добавить новую игру</h2>
+                <form id="add-game-form">
+                    <div class="form-group"><label for="title">Название игры:</label><input type="text" id="title" placeholder="Например: Cyberpunk 2077" required></div>
+                    <div class="form-group"><label for="genre">Жанр:</label><input type="text" id="genre" placeholder="Например: RPG" required></div>
+                    <div class="form-group"><label for="rating">Рейтинг (0-10):</label><input type="number" id="rating" min="0" max="10" step="0.1" placeholder="9.5" required></div>
+                    <div class="form-group"><label for="imageUrl">Ссылка на картинку:</label><input type="url" id="imageUrl" placeholder="https://example.com/image.jpg"></div>
+                    <div class="form-group"><label for="releaseDate">Дата выхода:</label><input type="date" id="releaseDate"></div>
+                    <button type="submit" class="submit-btn">Сохранить игру</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- ПАНЕЛЬ ПОИСКА И ФИЛЬТРОВ (ЛАБА 11) -->
+        <section class="filters-section">
+            <h2>Поиск и фильтры</h2>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="search-input">Поиск по названию или жанру:</label>
+                    <input type="text" id="search-input" placeholder="Введите название...">
+                </div>
+                <div class="filter-group">
+                    <label for="genre-filter">Жанр:</label>
+                    <select id="genre-filter">
+                        <option value="">Все жанры</option>
+                        <option value="RPG">RPG</option>
+                        <option value="MOBA">MOBA</option>
+                        <option value="Action">Action</option>
+                        <option value="Souls-like">Souls-like</option>
+                        <option value="Sandbox">Sandbox</option>
+                        <option value="Party">Party</option>
+                        <option value="Action-Adventure">Action-Adventure</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="rating-filter">Мин. рейтинг:</label>
+                    <input type="number" id="rating-filter" min="0" max="10" step="0.1" placeholder="0">
+                </div>
+                <div class="filter-group">
+                    <label for="sort-filter">Сортировка:</label>
+                    <select id="sort-filter">
+                        <option value="default">По умолчанию</option>
+                        <option value="rating-desc">Рейтинг ↓</option>
+                        <option value="rating-asc">Рейтинг ↑</option>
+                        <option value="title-asc">Название А-Я</option>
+                        <option value="title-desc">Название Я-А</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filters-actions">
+                <button id="reset-filters" class="reset-btn">Сбросить фильтры</button>
+                <span id="results-count" class="results-count">Найдено: 0</span>
+            </div>
+        </section>
+
+        <h2>🎮 Наши игры</h2>
+        <div class="card-container" id="games-container">
+            <p id="loading">Загрузка игр...</p>
+        </div>
+
+        <!-- ЛИДЕРБОРД -->
+        <section class="leaderboard-section">
+            <h2>🏆 Таблица рекордов</h2>
+            <form id="score-form" class="score-form">
+                <div class="form-row">
+                    <div class="form-group"><label for="player-name">Имя игрока:</label><input type="text" id="player-name" placeholder="Ваше имя" required></div>
+                    <div class="form-group"><label for="player-score">Очки:</label><input type="number" id="player-score" placeholder="1000" min="0" required></div>
+                    <div class="form-group">
+                        <label for="game-title">Игра:</label>
+                        <select id="game-title" required>
+                            <option value="">Выберите игру</option>
+                            <option value="Cyberpunk 2077">Cyberpunk 2077</option>
+                            <option value="Dota 2">Dota 2</option>
+                            <option value="PUBG: BATTLEGROUNDS">PUBG: BATTLEGROUNDS</option>
+                            <option value="Among Us">Among Us</option>
+                            <option value="God of War">God of War</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="score-btn">Добавить</button>
+                </div>
+            </form>
+            <div class="leaderboard-filter">
+                <label for="leaderboard-game-filter">Фильтр по игре:</label>
+                <select id="leaderboard-game-filter">
+                    <option value="">Все игры</option>
+                    <option value="Cyberpunk 2077">Cyberpunk 2077</option>
+                    <option value="Dota 2">Dota 2</option>
+                    <option value="PUBG: BATTLEGROUNDS">PUBG: BATTLEGROUNDS</option>
+                    <option value="Among Us">Among Us</option>
+                    <option value="God of War">God of War</option>
+                </select>
+            </div>
+            <div class="leaderboard-table-wrapper">
+                <table class="leaderboard-table">
+                    <thead><tr><th>Место</th><th>Игрок</th><th>Очки</th><th>Игра</th></tr></thead>
+                    <tbody id="leaderboard-body"><tr><td colspan="4" style="text-align: center;">Загрузка...</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ РЕДАКТИРОВАНИЯ -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-window">
+            <h2>Редактировать игру</h2>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group"><label for="edit-title">Название игры:</label><input type="text" id="edit-title" required></div>
+                <div class="form-group"><label for="edit-genre">Жанр:</label><input type="text" id="edit-genre" required></div>
+                <div class="form-group"><label for="edit-rating">Рейтинг (0-10):</label><input type="number" id="edit-rating" min="0" max="10" step="0.1" required></div>
+                <div class="form-group"><label for="edit-imageUrl">Ссылка на картинку:</label><input type="url" id="edit-imageUrl"></div>
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" id="cancel-edit">Отмена</button>
+                    <button type="submit" class="save-btn">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+
+    
+
+
+        
+ 
+
